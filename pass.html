@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarambh Institute — Student Early Exit Gate Pass (8.5cm × 4.0cm)</title>
+
+  <!-- Tailwind CSS for compact, responsive Studio UI controls -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Arimo (metric-identical to Arial), Carlito (Calibri match), Inter, Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Carlito:wght@400;700&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. STRICT A4 PRINT PAGE DEFINITION (ZERO MARGIN, 1:1 MM SCALE)
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    :root {
+      --preview-scale: 0.90;
+      --pass-font: Arial, 'Arimo', Helvetica, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #dce3ed;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================================
+       2. EXACT A4 SHEET (210mm x 297mm) & STRICT 85mm x 40mm GATE PASS GRID
+       ========================================================================= */
+    #sheetSizer {
+      position: relative;
+      margin: 0 auto;
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      box-sizing: border-box;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.22), 0 4px 12px rgba(15, 23, 42, 0.08);
+      border-radius: 2px;
+      transform-origin: top left;
+      transform: scale(var(--preview-scale));
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    /* 2-column centered grid of exact 85mm (8.5 cm) cards */
+    .pass-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 85mm);
+      justify-content: center;
+      align-content: center;
+    }
+
+    /* 12 Passes (2×6): Width 178mm (16mm L/R), Height 267.5mm (14.75mm T/B) */
+    .pass-grid.layout-12 {
+      column-gap: 8mm;
+      row-gap: 5.5mm;
+    }
+
+    /* 14 Passes (2×7): Width 178mm (16mm L/R), Height 289mm (4mm T/B) */
+    .pass-grid.layout-14 {
+      column-gap: 8mm;
+      row-gap: 1.5mm;
+    }
+
+    /* =========================================================================
+       3. EXACT ORIGINAL PHYSICAL PASS DESIGN (85mm x 40mm)
+       ========================================================================= */
+    .gate-pass {
+      width: 85mm;
+      height: 40mm;
+      box-sizing: border-box;
+      padding: 2.0mm 2.8mm 1.5mm 2.8mm;
+      background: #ffffff;
+      font-family: var(--pass-font);
+      color: #111111;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Razor-sharp SVG dashed border overlay (~40 dashes wide x ~18 dashes tall) */
+    .pass-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 85mm;
+      height: 40mm;
+      pointer-events: none;
+      z-index: 1;
+      display: block;
+    }
+
+    /* TOP HEADER ROW */
+    .pass-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1.1px solid #222222;
+      padding-bottom: 0.95mm;
+      margin-bottom: 1.2mm;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .inst-title {
+      font-size: 9.1pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: #111111;
+      white-space: nowrap;
+    }
+
+    .pass-subtitle {
+      font-size: 6.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
+      letter-spacing: 0.005em;
+      color: #111111;
+      margin-top: 0.3mm;
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .pass-no-row {
+      font-size: 6.8pt;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #111111;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.9mm;
+    }
+
+    .pass-no-blank-line {
+      display: inline-block;
+      width: 6.5mm;
+      border-bottom: 0.55px solid #444444;
+      transform: translateY(0.15mm);
+    }
+
+    .date-row {
+      font-size: 6.7pt;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #111111;
+      margin-top: 0.55mm;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .date-label {
+      margin-right: 0.7mm;
+    }
+
+    .date-slot {
+      display: inline-block;
+      width: 4.3mm;
+      border-bottom: 0.55px solid #444444;
+      margin: 0 0.15mm;
+      transform: translateY(0.15mm);
+    }
+
+    .date-slot-year {
+      display: inline-block;
+      width: 6.2mm;
+      border-bottom: 0.55px solid #444444;
+      margin-left: 0.15mm;
+      transform: translateY(0.15mm);
+    }
+
+    /* BODY FORM FIELDS (4 COMPACT ROWS MATCHING 100190.jpg) */
+    .pass-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05mm;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: baseline;
+      width: 100%;
+      gap: 2.2mm;
+    }
+
+    .field-left-62 {
+      flex: 62 1 0%;
+      display: flex;
+      align-items: baseline;
+      gap: 1.0mm;
+      min-width: 0;
+    }
+
+    .field-right-36 {
+      flex: 36 1 0%;
+      display: flex;
+      align-items: baseline;
+      gap: 1.0mm;
+      min-width: 0;
+    }
+
+    .field-left-64 {
+      flex: 64 1 0%;
+      display: flex;
+      align-items: baseline;
+      gap: 1.0mm;
+      min-width: 0;
+    }
+
+    .field-right-called {
+      flex: 34 1 0%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.4mm;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .field-label {
+      font-size: 6.3pt;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #111111;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .fill-line {
+      flex: 1;
+      border-bottom: 0.55px solid #555555;
+      height: 2.15mm;
+      min-width: 4mm;
+      transform: translateY(0.15mm);
+    }
+
+    /* ROW 3: REASON WITH CHECKBOXES + OTHER UNDERLINE TO RIGHT EDGE */
+    .reason-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      gap: 1.6mm;
+      padding: 0.1mm 0;
+    }
+
+    .reason-options {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      gap: 2.1mm;
+      margin-left: 1.2mm;
+      min-width: 0;
+    }
+
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.95mm;
+      font-size: 5.8pt;
+      font-weight: 600;
+      line-height: 1;
+      color: #111111;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .check-box {
+      display: inline-block;
+      width: 2.1mm;
+      height: 2.1mm;
+      border: 0.7px solid #222222;
+      border-radius: 0.35mm;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .other-wrap {
+      display: flex;
+      align-items: baseline;
+      flex: 1;
+      gap: 0.9mm;
+      min-width: 12mm;
+    }
+
+    .other-line {
+      flex: 1;
+      border-bottom: 0.55px solid #555555;
+      height: 2.0mm;
+      min-width: 6mm;
+      transform: translateY(0.15mm);
+    }
+
+    /* SUBTLE HORIZONTAL DIVIDER ABOVE SIGNATURE LABELS */
+    .sig-section-divider {
+      border-top: 0.5px solid #c5c5c5;
+      margin: 1.2mm 0 0.65mm 0;
+      width: 100%;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* FOOTER SIGNATURE ROW: 3 EQUAL COLUMNS */
+    .pass-footer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      flex: 1;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      min-height: 0;
+    }
+
+    .sig-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      min-width: 0;
+      height: 100%;
+    }
+
+    .sig-col-label {
+      font-size: 6.2pt;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #111111;
+      text-align: center;
+      white-space: nowrap;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* INTERACTIVE SIGNATURE ZONES FOR FACULTY & SECURITY GUARD */
+    .sig-zone {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      cursor: pointer;
+      border-radius: 1.2mm;
+      transition: background-color 0.14s ease, outline-color 0.14s ease;
+      z-index: 4;
+    }
+
+    .sig-zone:hover {
+      background-color: rgba(37, 99, 235, 0.06);
+      outline: 0.8px dashed rgba(37, 99, 235, 0.55);
+    }
+
+    .sig-tooltip {
+      position: absolute;
+      top: -4.2mm;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      font-size: 5.1pt;
+      font-weight: 600;
+      padding: 0.45mm 1.3mm;
+      border-radius: 0.9mm;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.14s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+      z-index: 30;
+    }
+
+    .sig-zone:hover .sig-tooltip {
+      opacity: 1;
+    }
+
+    /* Centered anchor inside each column's signing space */
+    .sig-anchor {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      transform-origin: center center;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+
+    .sig-svg-faculty {
+      width: 21.5mm;
+      height: 7.4mm;
+      overflow: visible;
+      display: block;
+    }
+
+    .sig-svg-guard {
+      width: 17.5mm;
+      height: 6.4mm;
+      overflow: visible;
+      display: block;
+    }
+
+    .sig-uploaded-img {
+      max-width: 22mm;
+      max-height: 7.8mm;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      display: block;
+    }
+
+    .sig-drawn-img {
+      max-width: 22mm;
+      max-height: 7.8mm;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Compact range inputs */
+    input[type="range"] {
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+
+    /* Toast feedback */
+    #toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 100;
+      padding: 0.6rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    #toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       4. STRICT PRINT OVERRIDES — EXACT A4 1:1 MM OUTPUT
+       ========================================================================= */
+    @media print {
+      html,
+      body {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print,
+      .sig-tooltip {
+        display: none !important;
+      }
+
+      #previewStage,
+      #sheetSizer {
+        display: block !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+
+      .a4-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+
+      .sig-zone {
+        outline: none !important;
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================================================
+       COMPACT TOP TOOLBAR & COLLAPSIBLE SIGNATURE STUDIO (HIDDEN ON PRINT)
+       ========================================================================= -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-300 shadow-sm">
+    <!-- ROW 1: BRAND, LAYOUT, FONT, SHUFFLE, STUDIO TOGGLE, PRINT -->
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand + Exact Physical Size Badge -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-slate-900 text-white font-bold text-xs flex items-center justify-center tracking-tight">
+            AI
+          </span>
+          <span class="text-sm font-bold text-slate-900 tracking-tight">Aarambh Gate Pass</span>
+        </div>
+        <span class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-300 text-emerald-800 px-2.5 py-0.5 rounded-full text-[11px] font-bold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          8.5 cm &times; 4.0 cm (85 &times; 40 mm) &bull; A4
+        </span>
+      </div>
+
+      <!-- Primary Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Font Selector -->
+        <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-300 rounded-lg px-2 py-1 text-xs">
+          <span class="font-semibold text-slate-600 hidden sm:inline">Font:</span>
+          <select id="passFontSelect" class="bg-transparent font-bold text-slate-900 outline-none cursor-pointer text-xs">
+            <option value="arial" selected>Original (Arial/Arimo)</option>
+            <option value="calibri">Calibri</option>
+            <option value="helvetica">Helvetica/Inter</option>
+            <option value="roboto">Roboto</option>
+          </select>
+        </label>
+
+        <!-- Layout Toggle (12 vs 14) -->
+        <div class="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-0.5 text-xs">
+          <button type="button" data-layout="12" class="layout-btn px-2.5 py-1 rounded-md font-bold bg-slate-900 text-white transition cursor-pointer">
+            12 (2&times;6)
+          </button>
+          <button type="button" data-layout="14" class="layout-btn px-2.5 py-1 rounded-md font-semibold text-slate-700 hover:text-slate-900 transition cursor-pointer">
+            14 (2&times;7)
+          </button>
+        </div>
+
+        <!-- Shuffle All Signs -->
+        <button
+          id="btnTopShuffle"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-semibold text-xs transition shadow-sm cursor-pointer"
+          title="Re-randomize all Faculty & Security Guard sign positions on this sheet"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+          <span>Shuffle All Signs</span>
+        </button>
+
+        <!-- Collapsible Signature Studio Button -->
+        <button
+          id="btnToggleStudio"
+          type="button"
+          aria-expanded="false"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-semibold text-xs transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-blue-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span>Signature Studio</span>
+          <svg id="studioChevron" class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <!-- Primary Print / Save PDF Button -->
+        <button
+          id="btnPrint"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition shadow cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Print / Save PDF (A4)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ROW 2: PASS NUMBERS, YEAR, QUICK SIGNATURE TOGGLES, ZOOM, PRINT TIP -->
+    <div class="bg-slate-50 border-t border-slate-200">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs">
+        <!-- Left: Pass Numbers & Year -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="inline-flex items-center gap-1.5">
+            <span class="font-semibold text-slate-600">Pass No:</span>
+            <select id="numberingSelect" class="rounded-md border border-slate-300 bg-white px-2 py-0.5 text-xs font-semibold text-slate-800 outline-none cursor-pointer">
+              <option value="sequential" selected>Sequential (#010...)</option>
+              <option value="random">Random</option>
+              <option value="blank">Blank</option>
+            </select>
+            <input
+              id="startNumInput"
+              type="number"
+              min="1"
+              max="9999"
+              value="10"
+              title="Start Pass Number (zero-padded to 3 digits)"
+              class="w-16 rounded-md border border-slate-300 bg-white px-1.5 py-0.5 text-xs font-bold text-slate-800 text-center outline-none"
+            />
+            <button
+              id="btnNewRandomNums"
+              type="button"
+              class="hidden px-2 py-0.5 rounded-md bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 cursor-pointer"
+            >
+              Roll #
+            </button>
+          </div>
+
+          <div class="inline-flex items-center gap-1">
+            <span class="font-semibold text-slate-600">Year:</span>
+            <input
+              id="yearInput"
+              type="text"
+              maxlength="4"
+              value="2026"
+              placeholder="Blank"
+              title="Leave empty for blank year line"
+              class="w-14 rounded-md border border-slate-300 bg-white px-1.5 py-0.5 text-xs font-bold text-slate-800 text-center outline-none"
+            />
+          </div>
+
+          <!-- Quick Independent Checkboxes for BOTH Signatures -->
+          <div class="inline-flex flex-wrap items-center gap-3 pl-2.5 border-l border-slate-300">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="quickToggleFaculty" type="checkbox" checked class="rounded border-slate-300 text-blue-700 cursor-pointer" />
+              <span class="font-semibold text-slate-800">Faculty Sign (Manish)</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="quickToggleGuard" type="checkbox" checked class="rounded border-slate-300 text-blue-700 cursor-pointer" />
+              <span class="font-semibold text-slate-800">Security Guard Sign</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right: Zoom & Print Settings Reminder -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="inline-flex items-center gap-1.5">
+            <span class="text-[11px] font-semibold text-slate-500">Zoom:</span>
+            <input id="zoomSlider" type="range" min="35" max="125" step="5" value="90" class="w-20" />
+            <span id="zoomLabel" class="font-mono text-[11px] font-semibold text-slate-700 w-9">90%</span>
+          </div>
+
+          <div class="inline-flex items-center gap-1 bg-amber-50 border border-amber-300 text-amber-900 px-2.5 py-0.5 rounded-md text-[11px] font-medium">
+            <span>A4 &bull; <strong>Scale 100%</strong> &bull; <strong>Margins: None</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLLAPSIBLE DUAL SIGNATURE STUDIO DRAWER -->
+    <div id="signatureStudioDrawer" class="hidden bg-slate-100/95 border-t border-slate-300 shadow-inner">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3.5 space-y-3">
+
+        <!-- STUDIO TARGET SWITCHER: FACULTY / ADMIN vs SECURITY GUARD -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex rounded-xl bg-white border border-slate-300 p-1 shadow-sm">
+            <button
+              type="button"
+              data-studio-target="faculty"
+              class="studio-target-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-700 text-white transition cursor-pointer"
+            >
+              Faculty / Admin Sign ("Manish")
+            </button>
+            <button
+              type="button"
+              data-studio-target="guard"
+              class="studio-target-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 transition cursor-pointer"
+            >
+              Security Guard Sign
+            </button>
+          </div>
+
+          <span id="studioEditingHint" class="text-xs font-medium text-slate-600">
+            Editing: <strong class="text-blue-800">Faculty / Admin Sign ("Manish")</strong> &mdash; changes apply independently
+          </span>
+        </div>
+
+        <!-- 3-COLUMN STUDIO CONTROLS FOR ACTIVE SIGNATURE -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
+
+          <!-- COL 1: MODE (ORIGINAL SVG / DRAW / UPLOAD / BLANK) -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">1. Signature Source</h3>
+              <span class="text-[11px] text-slate-400">Click any sign on sheet to shuffle it</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 mb-2.5">
+              <button type="button" data-sig-mode="original" class="sig-mode-tab px-2.5 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer bg-slate-900 text-white border-slate-900">
+                Original SVG
+              </button>
+              <button type="button" data-sig-mode="draw" class="sig-mode-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+                Draw Your Own
+              </button>
+              <button type="button" data-sig-mode="upload" class="sig-mode-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+                Upload Photo
+              </button>
+              <button type="button" data-sig-mode="blank" class="sig-mode-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+                Blank (Hide)
+              </button>
+            </div>
+
+            <!-- Interactive Draw Panel -->
+            <div id="panelDraw" class="hidden space-y-2 pt-1">
+              <div class="relative w-full h-24 bg-slate-50 border border-dashed border-slate-300 rounded-lg overflow-hidden touch-none">
+                <canvas id="drawCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+                <span id="drawPlaceholder" class="pointer-events-none absolute inset-0 flex items-center justify-center text-[11px] text-slate-400">
+                  Draw signature here (mouse or touch)
+                </span>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <label class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 flex-1">
+                  <span>Pen:</span>
+                  <input id="drawWidthSlider" type="range" min="1.2" max="5" step="0.4" value="2.4" class="flex-1" />
+                  <span id="drawWidthVal" class="font-mono w-6">2.4</span>
+                </label>
+                <button id="btnUndoDraw" type="button" class="px-2 py-1 text-[11px] font-semibold rounded-md bg-slate-100 hover:bg-slate-200 border border-slate-300 cursor-pointer">
+                  Undo
+                </button>
+                <button id="btnClearDraw" type="button" class="px-2 py-1 text-[11px] font-semibold rounded-md bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 cursor-pointer">
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <!-- Upload Photo Panel -->
+            <div id="panelUpload" class="hidden space-y-2 pt-1">
+              <input
+                id="uploadSignInput"
+                type="file"
+                accept="image/*"
+                class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer"
+              />
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+                    <span>Contrast</span>
+                    <span id="valUploadContrast" class="font-mono">150%</span>
+                  </div>
+                  <input id="sliderUploadContrast" type="range" min="100" max="300" step="5" value="150" class="w-full" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+                    <span>Brightness</span>
+                    <span id="valUploadBrightness" class="font-mono">112%</span>
+                  </div>
+                  <input id="sliderUploadBrightness" type="range" min="80" max="160" step="2" value="112" class="w-full" />
+                </div>
+              </div>
+              <p class="text-[10px] text-slate-400">Uses multiply blend to cleanly strip white paper background.</p>
+            </div>
+          </div>
+
+          <!-- COL 2: SIZE, TILT, X/Y NUDGE & INK COLOR -->
+          <div id="baseAdjustmentsBox" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">2. Size, Tilt &amp; Ink</h3>
+              <button id="btnResetSignBase" type="button" class="text-[11px] font-semibold text-blue-600 hover:text-blue-700 cursor-pointer">
+                Reset Active Sign
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-3 gap-y-2">
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-slate-700">
+                  <span>Size</span>
+                  <span id="valBaseSize" class="font-mono text-blue-700">100%</span>
+                </div>
+                <input id="sliderBaseSize" type="range" min="50" max="150" step="2" value="100" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-slate-700">
+                  <span>Base Tilt</span>
+                  <span id="valBaseTilt" class="font-mono text-blue-700">-10&deg;</span>
+                </div>
+                <input id="sliderBaseTilt" type="range" min="-30" max="20" step="1" value="-10" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-slate-700">
+                  <span>X Nudge</span>
+                  <span id="valBaseX" class="font-mono text-blue-700">0.0 mm</span>
+                </div>
+                <input id="sliderBaseX" type="range" min="-6" max="6" step="0.5" value="0" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-slate-700">
+                  <span>Y Nudge</span>
+                  <span id="valBaseY" class="font-mono text-blue-700">0.0 mm</span>
+                </div>
+                <input id="sliderBaseY" type="range" min="-4" max="4" step="0.5" value="0" class="w-full" />
+              </div>
+            </div>
+
+            <div id="inkColorRow" class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-100">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-slate-600">Ballpoint Ink:</span>
+                <button type="button" data-ink="#1e3a8a" title="Classic Blue Ballpoint (#1e3a8a)" class="ink-swatch w-4 h-4 rounded-full border-2 border-slate-900 cursor-pointer" style="background:#1e3a8a"></button>
+                <button type="button" data-ink="#1d4ed8" title="Bright Blue (#1d4ed8)" class="ink-swatch w-4 h-4 rounded-full border border-slate-300 cursor-pointer" style="background:#1d4ed8"></button>
+                <button type="button" data-ink="#172554" title="Dark Blue (#172554)" class="ink-swatch w-4 h-4 rounded-full border border-slate-300 cursor-pointer" style="background:#172554"></button>
+                <button type="button" data-ink="#1f2937" title="Black Pen (#1f2937)" class="ink-swatch w-4 h-4 rounded-full border border-slate-300 cursor-pointer" style="background:#1f2937"></button>
+                <input id="inkColorPicker" type="color" value="#1e3a8a" class="w-6 h-5 rounded border border-slate-300 cursor-pointer p-0 bg-transparent" title="Custom Ink Color" />
+              </div>
+            </div>
+          </div>
+
+          <!-- COL 3: INDEPENDENT RANDOMIZATION CONTROLS -->
+          <div class="bg-white rounded-xl border border-indigo-200 p-3 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-800">3. Random Positioning</h3>
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
+                <input id="toggleRandomStudio" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 cursor-pointer" />
+                <span>Enabled</span>
+              </label>
+            </div>
+
+            <div id="randomStudioControls" class="space-y-2">
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-slate-700">
+                  <span>Up/Down Spread</span>
+                  <span id="valVerticalSpread" class="font-mono text-indigo-700">&plusmn;2.5 mm</span>
+                </div>
+                <input id="sliderVerticalSpread" type="range" min="0" max="4.5" step="0.1" value="2.5" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-slate-700">
+                  <span>Left/Right &amp; Tilt Variation</span>
+                  <span id="valHorizTilt" class="font-mono text-indigo-700">Medium (55%)</span>
+                </div>
+                <input id="sliderHorizTilt" type="range" min="0" max="100" step="5" value="55" class="w-full" />
+                <p id="horizTiltDetail" class="text-[10px] text-slate-500 mt-0.5">
+                  X: &plusmn;2.5 mm &bull; Tilt: &plusmn;5.0&deg; &bull; Scale: 0.93&ndash;1.06
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-1.5">
+                <button
+                  id="btnShuffleActiveOnly"
+                  type="button"
+                  class="py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 font-bold text-xs transition cursor-pointer"
+                >
+                  Shuffle Active Sign
+                </button>
+                <button
+                  id="btnShuffleBothStudio"
+                  type="button"
+                  class="py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition cursor-pointer"
+                >
+                  Shuffle All Signs
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       CENTERED A4 SHEET PREVIEW DESK
+       ========================================================================= -->
+  <main id="previewStage" class="flex-1 w-full flex flex-col items-center justify-start py-4 px-3 sm:px-6">
+    <!-- Quick on-screen sheet hint -->
+    <div class="no-print mb-2.5 flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-600 font-medium">
+      <span class="bg-white/85 border border-slate-300 px-2.5 py-0.5 rounded-full">
+        A4 Portrait (210 &times; 297 mm)
+      </span>
+      <span class="bg-white/85 border border-slate-300 px-2.5 py-0.5 rounded-full">
+        Every Card: Strictly <strong>8.5 cm &times; 4.0 cm</strong>
+      </span>
+      <span class="bg-white/85 border border-slate-300 px-2.5 py-0.5 rounded-full">
+        Click any individual <strong>Faculty</strong> or <strong>Guard</strong> sign to re-randomize just that sign
+      </span>
+    </div>
+
+    <!-- Responsive Scaled A4 Wrapper -->
+    <div id="sheetSizer">
+      <div id="a4Sheet" class="a4-sheet" aria-label="A4 Print Sheet">
+        <div id="passGrid" class="pass-grid layout-12"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Non-blocking Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       APPLICATION SCRIPT: EXACT ORIGINAL GATE PASS + DUAL RANDOM SIGN STUDIO
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const FONT_STACKS = {
+        arial: "Arial, 'Arimo', Helvetica, sans-serif",
+        calibri: "Calibri, 'Carlito', 'Segoe UI', sans-serif",
+        helvetica: "'Helvetica Neue', Helvetica, 'Inter', sans-serif",
+        roboto: "'Roboto', Arial, sans-serif"
+      };
+
+      /**
+       * Creates default configuration object for an individual signature slot.
+       */
+      function createSignatureConfig(defaults) {
+        return {
+          mode: 'original',              // 'original' | 'draw' | 'upload' | 'blank'
+          lastNonBlankMode: 'original',
+          inkColor: defaults.inkColor || '#1e3a8a',
+          baseSize: defaults.baseSize || 100,
+          baseTilt: defaults.baseTilt ?? -10,
+          baseX: defaults.baseX || 0,
+          baseY: defaults.baseY || 0,
+
+          // Upload photo state
+          uploadedDataUrl: null,
+          uploadContrast: 150,
+          uploadBrightness: 112,
+
+          // Draw canvas state
+          drawStrokes: [],
+          drawnDataUrl: null,
+          drawPenWidth: 2.4,
+
+          // Independent randomization settings
+          randomEnabled: true,
+          verticalSpreadMm: 2.5,         // 0mm - 4.5mm
+          horizTiltPct: 55,              // 0% - 100% (55% = ±2.5mm X, ±5° tilt, 0.93-1.06 scale)
+          offsets: []                    // 14 per-pass random offset vectors
+        };
+      }
+
+      // =======================================================================
+      // 1. CENTRAL APPLICATION STATE
+      // =======================================================================
+      const state = {
+        passFontKey: 'arial',
+        layoutCount: 12,                 // 12 (2×6) or 14 (2×7)
+        numberingMode: 'sequential',     // 'sequential' | 'random' | 'blank'
+        startNumber: 10,                 // Default #010 (3-digit zero-padded)
+        year: '2026',
+        randomNumbers: [],
+
+        // Currently selected signature tab inside the Signature Studio drawer
+        activeStudioTarget: 'faculty',   // 'faculty' | 'guard'
+
+        // Independent configs for Faculty / Admin ("Manish") & Security Guard
+        signatures: {
+          faculty: createSignatureConfig({
+            inkColor: '#1e3a8a',
+            baseSize: 100,
+            baseTilt: -8,
+            baseX: 0,
+            baseY: 0
+          }),
+          guard: createSignatureConfig({
+            inkColor: '#1e3a8a',
+            baseSize: 100,
+            baseTilt: -6,
+            baseX: 0,
+            baseY: -0.2
+          })
+        }
+      };
+
+      // =======================================================================
+      // 2. DOM REFERENCES
+      // =======================================================================
+      const passGrid = document.getElementById('passGrid');
+      const sheetSizer = document.getElementById('sheetSizer');
+      const toastEl = document.getElementById('toast');
+
+      const passFontSelect = document.getElementById('passFontSelect');
+      const layoutBtns = document.querySelectorAll('.layout-btn');
+      const btnTopShuffle = document.getElementById('btnTopShuffle');
+      const btnToggleStudio = document.getElementById('btnToggleStudio');
+      const studioChevron = document.getElementById('studioChevron');
+      const signatureStudioDrawer = document.getElementById('signatureStudioDrawer');
+      const btnPrint = document.getElementById('btnPrint');
+
+      const numberingSelect = document.getElementById('numberingSelect');
+      const startNumInput = document.getElementById('startNumInput');
+      const btnNewRandomNums = document.getElementById('btnNewRandomNums');
+      const yearInput = document.getElementById('yearInput');
+
+      const quickToggleFaculty = document.getElementById('quickToggleFaculty');
+      const quickToggleGuard = document.getElementById('quickToggleGuard');
+      const zoomSlider = document.getElementById('zoomSlider');
+      const zoomLabel = document.getElementById('zoomLabel');
+
+      // Studio drawer controls
+      const studioTargetTabs = document.querySelectorAll('.studio-target-tab');
+      const studioEditingHint = document.getElementById('studioEditingHint');
+      const sigModeTabs = document.querySelectorAll('.sig-mode-tab');
+      const panelDraw = document.getElementById('panelDraw');
+      const panelUpload = document.getElementById('panelUpload');
+      const baseAdjustmentsBox = document.getElementById('baseAdjustmentsBox');
+      const inkColorRow = document.getElementById('inkColorRow');
+      const inkSwatches = document.querySelectorAll('.ink-swatch');
+      const inkColorPicker = document.getElementById('inkColorPicker');
+      const btnResetSignBase = document.getElementById('btnResetSignBase');
+
+      const sliderBaseSize = document.getElementById('sliderBaseSize');
+      const valBaseSize = document.getElementById('valBaseSize');
+      const sliderBaseTilt = document.getElementById('sliderBaseTilt');
+      const valBaseTilt = document.getElementById('valBaseTilt');
+      const sliderBaseX = document.getElementById('sliderBaseX');
+      const valBaseX = document.getElementById('valBaseX');
+      const sliderBaseY = document.getElementById('sliderBaseY');
+      const valBaseY = document.getElementById('valBaseY');
+
+      const toggleRandomStudio = document.getElementById('toggleRandomStudio');
+      const randomStudioControls = document.getElementById('randomStudioControls');
+      const sliderVerticalSpread = document.getElementById('sliderVerticalSpread');
+      const valVerticalSpread = document.getElementById('valVerticalSpread');
+      const sliderHorizTilt = document.getElementById('sliderHorizTilt');
+      const valHorizTilt = document.getElementById('valHorizTilt');
+      const horizTiltDetail = document.getElementById('horizTiltDetail');
+      const btnShuffleActiveOnly = document.getElementById('btnShuffleActiveOnly');
+      const btnShuffleBothStudio = document.getElementById('btnShuffleBothStudio');
+
+      const uploadSignInput = document.getElementById('uploadSignInput');
+      const sliderUploadContrast = document.getElementById('sliderUploadContrast');
+      const valUploadContrast = document.getElementById('valUploadContrast');
+      const sliderUploadBrightness = document.getElementById('sliderUploadBrightness');
+      const valUploadBrightness = document.getElementById('valUploadBrightness');
+
+      const drawCanvas = document.getElementById('drawCanvas');
+      const drawPlaceholder = document.getElementById('drawPlaceholder');
+      const drawWidthSlider = document.getElementById('drawWidthSlider');
+      const drawWidthVal = document.getElementById('drawWidthVal');
+      const btnUndoDraw = document.getElementById('btnUndoDraw');
+      const btnClearDraw = document.getElementById('btnClearDraw');
+
+      let toastTimer = null;
+
+      // =======================================================================
+      // 3. UTILITIES & INDEPENDENT RANDOMIZATION ENGINE
+      // =======================================================================
+      function getActiveSig() {
+        return state.signatures[state.activeStudioTarget];
+      }
+
+      function showToast(msg, tone = 'dark') {
+        clearTimeout(toastTimer);
+        toastEl.textContent = msg;
+        if (tone === 'indigo') {
+          toastEl.style.backgroundColor = '#3730a3';
+          toastEl.style.color = '#eef2ff';
+        } else if (tone === 'success') {
+          toastEl.style.backgroundColor = '#065f46';
+          toastEl.style.color = '#ecfdf5';
+        } else {
+          toastEl.style.backgroundColor = '#0f172a';
+          toastEl.style.color = '#f8fafc';
+        }
+        toastEl.classList.add('visible');
+        toastTimer = setTimeout(() => toastEl.classList.remove('visible'), 2000);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /**
+       * Generates 14 unique random pass numbers between 10 and 99.
+       */
+      function generateRandomPassNumbers() {
+        const pool = [];
+        for (let n = 10; n <= 89; n++) pool.push(n);
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        state.randomNumbers = pool.slice(0, 14);
+      }
+
+      /**
+       * Generates a single natural random offset vector (ensures clear visible change on click).
+       */
+      function createSingleRandomOffset(prevRy = null) {
+        let ry = Math.random() * 2 - 1;
+        if (prevRy !== null && Math.abs(ry - prevRy) < 0.45) {
+          ry = prevRy > 0 ? -(0.35 + Math.random() * 0.65) : (0.35 + Math.random() * 0.65);
+        }
+        return {
+          ry,
+          rx: Math.random() * 2 - 1,
+          rAngle: Math.random() * 2 - 1,
+          rScale: Math.random() * 2 - 1,
+          rOpacity: 0.88 + Math.random() * 0.10 // 0.88 - 0.98
+        };
+      }
+
+      /**
+       * Stratified shuffle across all 14 pass slots so the sheet naturally contains
+       * a balanced variety of slightly higher and slightly lower signature placements.
+       */
+      function generateRandomOffsetsFor(targetKey) {
+        const total = 14;
+        const yBuckets = [];
+        for (let i = 0; i < total; i++) {
+          const base = -0.95 + (i / (total - 1)) * 1.9;
+          const jitter = (Math.random() - 0.5) * 0.28;
+          yBuckets.push(Math.max(-1, Math.min(1, base + jitter)));
+        }
+        for (let i = yBuckets.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [yBuckets[i], yBuckets[j]] = [yBuckets[j], yBuckets[i]];
+        }
+        state.signatures[targetKey].offsets = yBuckets.map((ry) => ({
+          ry,
+          rx: Math.random() * 2 - 1,
+          rAngle: Math.random() * 2 - 1,
+          rScale: Math.random() * 2 - 1,
+          rOpacity: 0.88 + Math.random() * 0.10
+        }));
+      }
+
+      /**
+       * Computes CSS transform + opacity for a specific pass & signature slot
+       * while clamping safely within the 85mm x 40mm pass column bounds.
+       */
+      function computeSignatureTransform(targetKey, passIndex) {
+        const cfg = state.signatures[targetKey];
+        const off = cfg.offsets[passIndex] || { ry: 0, rx: 0, rAngle: 0, rScale: 0, rOpacity: 0.95 };
+
+        // At default horizTiltPct = 55%: ±2.5mm X, ±5.0° tilt, scale 0.93..1.06 (±6.5%)
+        const factor = cfg.horizTiltPct / 55;
+        const maxXmm = 2.5 * factor;
+        const maxDeg = 5.0 * factor;
+        const maxScaleDelta = 0.065 * factor;
+
+        let dx = cfg.baseX;
+        let dy = cfg.baseY;
+        let angle = cfg.baseTilt;
+        let scale = cfg.baseSize / 100;
+        let opacity = 0.95;
+
+        if (cfg.randomEnabled) {
+          dy += off.ry * cfg.verticalSpreadMm;
+          dx += off.rx * maxXmm;
+          angle += off.rAngle * maxDeg;
+          scale *= Math.max(0.84, Math.min(1.16, 1 + off.rScale * maxScaleDelta));
+          opacity = off.rOpacity;
+        }
+
+        // Clamp inside card footer column so signature never clips outside dashed border
+        dy = Math.max(-2.6, Math.min(2.4, dy));
+        dx = Math.max(-4.5, Math.min(4.5, dx));
+
+        return {
+          transform: `translate(-50%, -50%) translate(${dx.toFixed(2)}mm, ${dy.toFixed(2)}mm) rotate(${angle.toFixed(2)}deg) scale(${scale.toFixed(3)})`,
+          opacity: opacity.toFixed(3),
+          dyDisplay: dy.toFixed(1)
+        };
+      }
+
+      // =======================================================================
+      // 4. REALISTIC BLUE BALLPOINT SVGs MATCHING ORIGINAL PHYSICAL PASS (100190.jpg)
+      // =======================================================================
+
+      /**
+       * Faculty / Admin ("Manish") handwritten blue ballpoint SVG:
+       * Firm vertical-angled capital M stem -> flowing a, n, dotted i, s, looped h
+       * + crisp upward-angled ballpoint underline beneath the second half ("ish").
+       */
+      function buildFacultyManishSvg(inkColor) {
+        const c = escapeHtml(inkColor || '#1e3a8a');
+        return `
+          <svg class="sig-svg-faculty" viewBox="0 0 120 42" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Capital M: firm initial downward-left stem, retracing up into peaks -->
+              <path d="M 10.5 34.5 C 9.2 26.5, 8.2 19.0, 9.0 13.8 C 11.4 17.6, 15.2 23.0, 18.2 25.4 C 21.0 21.0, 23.5 14.5, 25.4 12.2 C 26.8 16.5, 28.0 23.4, 29.8 29.5"
+                    stroke-width="1.65" />
+              <!-- Lowercase 'a' -->
+              <path d="M 41.2 22.0 C 37.6 19.6, 33.4 22.8, 34.8 26.8 C 36.2 29.8, 40.4 28.0, 42.0 23.2 C 42.6 26.0, 43.8 28.5, 46.2 27.2"
+                    stroke-width="1.5" />
+              <!-- Lowercase 'n' -->
+              <path d="M 48.2 27.6 C 48.5 24.0, 49.0 21.2, 50.2 20.4 C 52.6 19.2, 56.2 20.0, 57.4 23.2 C 58.2 25.2, 59.0 27.4, 61.2 26.4"
+                    stroke-width="1.48" />
+              <!-- Lowercase 'i' + unmistakable ballpoint dot -->
+              <path d="M 64.2 20.8 C 64.6 23.6, 65.2 26.2, 67.2 26.8" stroke-width="1.5" />
+              <path d="M 64.0 13.2 C 64.8 13.0, 65.5 13.6, 64.6 14.4" stroke-width="2.1" />
+              <!-- Lowercase 's' flowing into 'h' -->
+              <path d="M 76.2 20.4 C 72.8 19.2, 70.2 21.4, 72.0 23.6 C 74.2 25.2, 77.4 25.4, 75.8 27.8 C 74.2 29.4, 70.8 28.6, 69.8 27.2"
+                    stroke-width="1.45" />
+              <!-- Taller looped 'h' with crisp downward ending stroke -->
+              <path d="M 81.4 25.8 C 80.5 19.8, 80.2 12.0, 82.0 8.2 C 83.4 7.6, 84.5 10.6, 83.6 15.8 C 83.0 19.6, 82.6 23.2, 83.2 26.0 C 85.4 21.6, 89.2 17.6, 92.6 17.6 C 95.4 17.8, 95.8 23.2, 97.6 28.8"
+                    stroke-width="1.52" />
+              <!-- Crisp separate upward-angled underline below second half ("ish") -->
+              <path d="M 55.5 39.2 C 72.5 33.4, 92.0 27.2, 114.5 21.2"
+                    stroke-width="1.38" opacity="0.93" />
+            </g>
+          </svg>
+        `;
+      }
+
+      /**
+       * Security Guard handwritten blue ballpoint SVG:
+       * Fast tilted elongated horizontal-diagonal ribbon loop flourish matching 100190.jpg.
+       */
+      function buildSecurityGuardSvg(inkColor) {
+        const c = escapeHtml(inkColor || '#1e3a8a');
+        return `
+          <svg class="sig-svg-guard" viewBox="0 0 96 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Quick tilted sweeping elongated ribbon-loop initial with clean cross tail -->
+              <path d="M 52.0 12.2 C 36.0 14.5, 19.5 21.8, 14.5 26.8 C 12.8 28.5, 16.0 29.4, 24.5 27.2 C 40.5 23.0, 62.5 14.2, 72.0 9.6 C 75.2 8.0, 74.5 6.4, 69.5 7.4 C 58.0 9.8, 42.5 17.4, 34.8 24.0 C 31.8 26.5, 34.5 27.6, 42.2 25.0 C 54.5 20.8, 70.5 15.6, 86.5 11.4"
+                    stroke-width="1.5" />
+            </g>
+          </svg>
+        `;
+      }
+
+      /**
+       * Returns the inner HTML for either 'faculty' or 'guard' signature slot.
+       */
+      function getSignatureGraphicHtml(targetKey) {
+        const cfg = state.signatures[targetKey];
+        if (cfg.mode === 'blank') return '';
+        if (cfg.mode === 'original') {
+          return targetKey === 'faculty'
+            ? buildFacultyManishSvg(cfg.inkColor)
+            : buildSecurityGuardSvg(cfg.inkColor);
+        }
+        if (cfg.mode === 'draw') {
+          if (!cfg.drawnDataUrl) return '';
+          return `<img src="${cfg.drawnDataUrl}" alt="${targetKey} drawn sign" class="sig-drawn-img" />`;
+        }
+        if (cfg.mode === 'upload') {
+          if (!cfg.uploadedDataUrl) return '';
+          const filterCss = `contrast(${cfg.uploadContrast}%) brightness(${cfg.uploadBrightness}%)`;
+          return `<img src="${cfg.uploadedDataUrl}" alt="${targetKey} uploaded sign" class="sig-uploaded-img" style="filter:${filterCss};" />`;
+        }
+        return '';
+      }
+
+      // =======================================================================
+      // 5. FULL A4 SHEET RENDERER (EXACT 85mm x 40mm CARDS)
+      // =======================================================================
+      function formatThreeDigit(num) {
+        return String(num).padStart(3, '0');
+      }
+
+      function getPassNumberHtml(index) {
+        if (state.numberingMode === 'blank') {
+          return `<span>Pass No:</span><span>#<span class="pass-no-blank-line"></span></span>`;
+        }
+        const num = state.numberingMode === 'random'
+          ? (state.randomNumbers[index] ?? (10 + index))
+          : (state.startNumber + index);
+        return `<span>Pass No:</span><span>#${formatThreeDigit(num)}</span>`;
+      }
+
+      function getDateHtml() {
+        const trimmedYear = state.year.trim();
+        if (!trimmedYear) {
+          return `
+            <span class="date-label">Date:</span>
+            <span class="date-slot"></span><span>/</span><span class="date-slot"></span><span>/</span><span class="date-slot-year"></span>
+          `;
+        }
+        return `
+          <span class="date-label">Date:</span>
+          <span class="date-slot"></span><span>/</span><span class="date-slot"></span><span>/${escapeHtml(trimmedYear)}</span>
+        `;
+      }
+
+      function renderSheet() {
+        passGrid.className = `pass-grid layout-${state.layoutCount}`;
+
+        const dateHtml = getDateHtml();
+        const facultyGraphic = getSignatureGraphicHtml('faculty');
+        const guardGraphic = getSignatureGraphicHtml('guard');
+
+        // Crisp SVG dashed border overlay (~40 dashes horizontally across 84.4mm, ~18 vertically across 39.4mm)
+        const dashedBorderSvg = `
+          <svg class="pass-border-svg" viewBox="0 0 85 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="0.32" y="0.32" width="84.36" height="39.36" rx="2.2" ry="2.2"
+                  fill="none" stroke="#333333" stroke-width="0.26" stroke-dasharray="1.40 0.72" />
+          </svg>
+        `;
+
+        let html = '';
+        for (let i = 0; i < state.layoutCount; i++) {
+          const facStyle = computeSignatureTransform('faculty', i);
+          const grdStyle = computeSignatureTransform('guard', i);
+
+          html += `
+            <article class="gate-pass" data-pass-index="${i}">
+              ${dashedBorderSvg}
+
+              <!-- HEADER ROW -->
+              <div class="pass-header">
+                <div class="header-left">
+                  <div class="inst-title">AARAMBH INSTITUTE</div>
+                  <div class="pass-subtitle">STUDENT EARLY EXIT GATE PASS</div>
+                </div>
+                <div class="header-right">
+                  <div class="pass-no-row">${getPassNumberHtml(i)}</div>
+                  <div class="date-row">${dateHtml}</div>
+                </div>
+              </div>
+
+              <!-- 4 COMPACT FORM FIELD ROWS -->
+              <div class="pass-body">
+                <!-- Row 1: Student Name (62%) & Roll No (36%) -->
+                <div class="form-row">
+                  <div class="field-left-62">
+                    <span class="field-label">Student Name:</span>
+                    <span class="fill-line"></span>
+                  </div>
+                  <div class="field-right-36">
+                    <span class="field-label">Roll No:</span>
+                    <span class="fill-line"></span>
+                  </div>
+                </div>
+
+                <!-- Row 2: Batch / Course (62%) & Exit Time (36%) -->
+                <div class="form-row">
+                  <div class="field-left-62">
+                    <span class="field-label">Batch / Course:</span>
+                    <span class="fill-line"></span>
+                  </div>
+                  <div class="field-right-36">
+                    <span class="field-label">Exit Time:</span>
+                    <span class="fill-line"></span>
+                  </div>
+                </div>
+
+                <!-- Row 3: Reason + Medical + Urgent Work + Other: _______ -->
+                <div class="reason-row">
+                  <span class="field-label">Reason:</span>
+                  <div class="reason-options">
+                    <span class="check-item"><span class="check-box"></span>Medical</span>
+                    <span class="check-item"><span class="check-box"></span>Urgent Work</span>
+                    <div class="other-wrap">
+                      <span class="check-item"><span class="check-box"></span>Other:</span>
+                      <span class="other-line"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 4: Parent Contact (64%) & Called: [ ] Yes [ ] No (34%) -->
+                <div class="form-row">
+                  <div class="field-left-64">
+                    <span class="field-label">Parent Contact:</span>
+                    <span class="fill-line"></span>
+                  </div>
+                  <div class="field-right-called">
+                    <span class="field-label">Called:</span>
+                    <span class="check-item"><span class="check-box"></span>Yes</span>
+                    <span class="check-item"><span class="check-box"></span>No</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SUBTLE SECTION DIVIDER ABOVE SIGNATURE LABELS -->
+              <div class="sig-section-divider"></div>
+
+              <!-- FOOTER SIGNATURE ROW: 3 EQUAL COLUMNS -->
+              <div class="pass-footer">
+                <!-- Column 1: Student Sign (blank for student) -->
+                <div class="sig-col">
+                  <div class="sig-col-label">Student Sign</div>
+                </div>
+
+                <!-- Column 2: Faculty / Admin (Manish signature) -->
+                <div class="sig-col">
+                  <div class="sig-col-label">Faculty / Admin</div>
+                  ${facultyGraphic ? `
+                    <div class="sig-zone" data-sig-target="faculty" data-sig-pass="${i}" title="Click to shuffle Faculty sign on this card">
+                      <span class="sig-tooltip no-print">Shuffle Faculty (Y: ${facStyle.dyDisplay}mm)</span>
+                      <div class="sig-anchor" style="transform:${facStyle.transform}; opacity:${facStyle.opacity};">
+                        ${facultyGraphic}
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- Column 3: Security Guard (Guard flourish signature) -->
+                <div class="sig-col">
+                  <div class="sig-col-label">Security Guard</div>
+                  ${guardGraphic ? `
+                    <div class="sig-zone" data-sig-target="guard" data-sig-pass="${i}" title="Click to shuffle Security Guard sign on this card">
+                      <span class="sig-tooltip no-print">Shuffle Guard (Y: ${grdStyle.dyDisplay}mm)</span>
+                      <div class="sig-anchor" style="transform:${grdStyle.transform}; opacity:${grdStyle.opacity};">
+                        ${guardGraphic}
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        passGrid.innerHTML = html;
+      }
+
+      /**
+       * Fast zero-flicker update of signature transforms when dragging sliders or shuffling.
+       */
+      function updateSignatureTransformsOnly(onlyTarget = null) {
+        const selector = onlyTarget
+          ? `.sig-zone[data-sig-target="${onlyTarget}"]`
+          : '.sig-zone';
+        const zones = passGrid.querySelectorAll(selector);
+        zones.forEach((zone) => {
+          const target = zone.getAttribute('data-sig-target');
+          const idx = parseInt(zone.getAttribute('data-sig-pass'), 10);
+          const style = computeSignatureTransform(target, idx);
+          const anchor = zone.querySelector('.sig-anchor');
+          const tip = zone.querySelector('.sig-tooltip');
+          if (anchor) {
+            anchor.style.transform = style.transform;
+            anchor.style.opacity = style.opacity;
+          }
+          if (tip) {
+            const label = target === 'faculty' ? 'Faculty' : 'Guard';
+            tip.textContent = `Shuffle ${label} (Y: ${style.dyDisplay}mm)`;
+          }
+        });
+      }
+
+      // =======================================================================
+      // 6. INTERACTIVE DRAW CANVAS (SEPARATE STROKES PER SIGNATURE SLOT)
+      // =======================================================================
+      const drawCtx = drawCanvas.getContext('2d');
+      let isDrawing = false;
+      let currentStroke = null;
+
+      function resizeDrawCanvas() {
+        const rect = drawCanvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        drawCanvas.width = Math.round(rect.width * dpr);
+        drawCanvas.height = Math.round(rect.height * dpr);
+        drawCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redrawCanvasStrokes();
+      }
+
+      function redrawCanvasStrokes() {
+        const cfg = getActiveSig();
+        const rect = drawCanvas.getBoundingClientRect();
+        drawCtx.clearRect(0, 0, rect.width, rect.height);
+        drawCtx.lineCap = 'round';
+        drawCtx.lineJoin = 'round';
+
+        for (const stroke of cfg.drawStrokes) {
+          if (!stroke.points.length) continue;
+          drawCtx.strokeStyle = stroke.color;
+          drawCtx.lineWidth = stroke.width;
+          drawCtx.beginPath();
+          drawCtx.moveTo(stroke.points[0].x, stroke.points[0].y);
+          for (let i = 1; i < stroke.points.length; i++) {
+            const prev = stroke.points[i - 1];
+            const curr = stroke.points[i];
+            drawCtx.quadraticCurveTo(prev.x, prev.y, (prev.x + curr.x) / 2, (prev.y + curr.y) / 2);
+          }
+          const last = stroke.points[stroke.points.length - 1];
+          drawCtx.lineTo(last.x, last.y);
+          drawCtx.stroke();
+        }
+        drawPlaceholder.style.display = cfg.drawStrokes.length ? 'none' : 'flex';
+      }
+
+      function exportCroppedDrawing() {
+        const cfg = getActiveSig();
+        if (!cfg.drawStrokes.length) {
+          cfg.drawnDataUrl = null;
+          renderSheet();
+          return;
+        }
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        for (const stroke of cfg.drawStrokes) {
+          const pad = stroke.width * 1.5;
+          for (const pt of stroke.points) {
+            minX = Math.min(minX, pt.x - pad);
+            minY = Math.min(minY, pt.y - pad);
+            maxX = Math.max(maxX, pt.x + pad);
+            maxY = Math.max(maxY, pt.y + pad);
+          }
+        }
+        const w = Math.max(20, maxX - minX);
+        const h = Math.max(12, maxY - minY);
+        const scale = 3;
+        const off = document.createElement('canvas');
+        off.width = Math.ceil(w * scale);
+        off.height = Math.ceil(h * scale);
+        const octx = off.getContext('2d');
+        octx.scale(scale, scale);
+        octx.translate(-minX, -minY);
+        octx.lineCap = 'round';
+        octx.lineJoin = 'round';
+
+        for (const stroke of cfg.drawStrokes) {
+          octx.strokeStyle = stroke.color;
+          octx.lineWidth = stroke.width;
+          octx.beginPath();
+          octx.moveTo(stroke.points[0].x, stroke.points[0].y);
+          for (let i = 1; i < stroke.points.length; i++) {
+            const prev = stroke.points[i - 1];
+            const curr = stroke.points[i];
+            octx.quadraticCurveTo(prev.x, prev.y, (prev.x + curr.x) / 2, (prev.y + curr.y) / 2);
+          }
+          const last = stroke.points[stroke.points.length - 1];
+          octx.lineTo(last.x, last.y);
+          octx.stroke();
+        }
+        cfg.drawnDataUrl = off.toDataURL('image/png');
+        renderSheet();
+      }
+
+      function getCanvasPoint(evt) {
+        const rect = drawCanvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function startDraw(evt) {
+        evt.preventDefault();
+        const cfg = getActiveSig();
+        isDrawing = true;
+        currentStroke = { color: cfg.inkColor, width: cfg.drawPenWidth, points: [getCanvasPoint(evt)] };
+        cfg.drawStrokes.push(currentStroke);
+        redrawCanvasStrokes();
+      }
+
+      function moveDraw(evt) {
+        if (!isDrawing || !currentStroke) return;
+        evt.preventDefault();
+        currentStroke.points.push(getCanvasPoint(evt));
+        redrawCanvasStrokes();
+      }
+
+      function endDraw() {
+        if (!isDrawing) return;
+        isDrawing = false;
+        currentStroke = null;
+        exportCroppedDrawing();
+      }
+
+      drawCanvas.addEventListener('mousedown', startDraw);
+      drawCanvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      drawCanvas.addEventListener('touchstart', startDraw, { passive: false });
+      drawCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', endDraw);
+
+      // =======================================================================
+      // 7. STUDIO UI SYNCHRONIZATION
+      // =======================================================================
+      function syncStudioControlsFromActive() {
+        const target = state.activeStudioTarget;
+        const cfg = getActiveSig();
+
+        // Update target tabs
+        studioTargetTabs.forEach((btn) => {
+          const active = btn.getAttribute('data-studio-target') === target;
+          btn.className = active
+            ? 'studio-target-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-700 text-white transition cursor-pointer'
+            : 'studio-target-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 transition cursor-pointer';
+        });
+
+        studioEditingHint.innerHTML = target === 'faculty'
+          ? 'Editing: <strong class="text-blue-800">Faculty / Admin Sign ("Manish")</strong> &mdash; changes apply independently'
+          : 'Editing: <strong class="text-blue-800">Security Guard Sign</strong> &mdash; changes apply independently';
+
+        // Mode tabs
+        sigModeTabs.forEach((btn) => {
+          const active = btn.getAttribute('data-sig-mode') === cfg.mode;
+          btn.className = active
+            ? 'sig-mode-tab px-2.5 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer bg-slate-900 text-white border-slate-900'
+            : 'sig-mode-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        });
+
+        panelDraw.classList.toggle('hidden', cfg.mode !== 'draw');
+        panelUpload.classList.toggle('hidden', cfg.mode !== 'upload');
+        baseAdjustmentsBox.classList.toggle('opacity-45', cfg.mode === 'blank');
+        baseAdjustmentsBox.classList.toggle('pointer-events-none', cfg.mode === 'blank');
+        inkColorRow.classList.toggle('hidden', cfg.mode === 'upload' || cfg.mode === 'blank');
+
+        // Size, Tilt, X, Y sliders
+        sliderBaseSize.value = String(cfg.baseSize);
+        valBaseSize.textContent = `${cfg.baseSize}%`;
+        sliderBaseTilt.value = String(cfg.baseTilt);
+        valBaseTilt.innerHTML = `${cfg.baseTilt}&deg;`;
+        sliderBaseX.value = String(cfg.baseX);
+        valBaseX.textContent = `${cfg.baseX.toFixed(1)} mm`;
+        sliderBaseY.value = String(cfg.baseY);
+        valBaseY.textContent = `${cfg.baseY.toFixed(1)} mm`;
+
+        // Ink swatches
+        inkColorPicker.value = cfg.inkColor;
+        inkSwatches.forEach((sw) => {
+          const match = sw.getAttribute('data-ink').toLowerCase() === cfg.inkColor.toLowerCase();
+          sw.classList.toggle('border-slate-900', match);
+          sw.classList.toggle('border-2', match);
+          sw.classList.toggle('border-slate-300', !match);
+        });
+
+        // Draw & Upload controls
+        drawWidthSlider.value = String(cfg.drawPenWidth);
+        drawWidthVal.textContent = cfg.drawPenWidth.toFixed(1);
+        sliderUploadContrast.value = String(cfg.uploadContrast);
+        valUploadContrast.textContent = `${cfg.uploadContrast}%`;
+        sliderUploadBrightness.value = String(cfg.uploadBrightness);
+        valUploadBrightness.textContent = `${cfg.uploadBrightness}%`;
+        uploadSignInput.value = '';
+
+        // Random controls
+        toggleRandomStudio.checked = cfg.randomEnabled;
+        randomStudioControls.classList.toggle('opacity-45', !cfg.randomEnabled);
+        randomStudioControls.classList.toggle('pointer-events-none', !cfg.randomEnabled);
+        sliderVerticalSpread.value = String(cfg.verticalSpreadMm);
+        valVerticalSpread.innerHTML = `&plusmn;${cfg.verticalSpreadMm.toFixed(1)} mm`;
+        sliderHorizTilt.value = String(cfg.horizTiltPct);
+        updateHorizTiltSummary();
+
+        // Sync top bar quick checkboxes
+        quickToggleFaculty.checked = state.signatures.faculty.mode !== 'blank';
+        quickToggleGuard.checked = state.signatures.guard.mode !== 'blank';
+
+        if (cfg.mode === 'draw' && !signatureStudioDrawer.classList.contains('hidden')) {
+          requestAnimationFrame(resizeDrawCanvas);
+        }
+      }
+
+      function updateHorizTiltSummary() {
+        const cfg = getActiveSig();
+        const pct = cfg.horizTiltPct;
+        const factor = pct / 55;
+        const xMm = (2.5 * factor).toFixed(1);
+        const deg = (5.0 * factor).toFixed(1);
+        const minS = Math.max(0.84, 1 - 0.065 * factor).toFixed(2);
+        const maxS = Math.min(1.16, 1 + 0.065 * factor).toFixed(2);
+        let label = 'Off';
+        if (pct > 0 && pct <= 35) label = `Low (${pct}%)`;
+        else if (pct > 35 && pct <= 75) label = `Medium (${pct}%)`;
+        else if (pct > 75) label = `High (${pct}%)`;
+        valHorizTilt.textContent = label;
+        horizTiltDetail.innerHTML = `X: &plusmn;${xMm} mm &bull; Tilt: &plusmn;${deg}&deg; &bull; Scale: ${minS}&ndash;${maxS}`;
+      }
+
+      // =======================================================================
+      // 8. RESPONSIVE PREVIEW ZOOM (SCREEN ONLY — PRINT ALWAYS 100% A4)
+      // =======================================================================
+      function applyPreviewZoom(percent) {
+        const clamped = Math.min(125, Math.max(35, Number(percent) || 90));
+        const scale = clamped / 100;
+        document.documentElement.style.setProperty('--preview-scale', String(scale));
+        zoomSlider.value = String(clamped);
+        zoomLabel.textContent = `${clamped}%`;
+
+        const baseWidthPx = (210 / 25.4) * 96;
+        const baseHeightPx = (297 / 25.4) * 96;
+        sheetSizer.style.width = `${Math.ceil(baseWidthPx * scale)}px`;
+        sheetSizer.style.height = `${Math.ceil(baseHeightPx * scale)}px`;
+      }
+
+      function autoFitPreview() {
+        const availWidth = Math.max(300, window.innerWidth - 36);
+        const a4WidthPx = (210 / 25.4) * 96;
+        if (availWidth < a4WidthPx * 0.90) {
+          const pct = Math.max(35, Math.floor(((availWidth / a4WidthPx) * 100) / 5) * 5);
+          applyPreviewZoom(pct);
+        } else {
+          applyPreviewZoom(90);
+        }
+      }
+
+      // =======================================================================
+      // 9. EVENT LISTENERS
+      // =======================================================================
+      // Pass Font Switcher
+      passFontSelect.addEventListener('change', (e) => {
+        const key = e.target.value;
+        state.passFontKey = key;
+        document.documentElement.style.setProperty('--pass-font', FONT_STACKS[key] || FONT_STACKS.arial);
+        showToast(`Pass font: ${e.target.options[e.target.selectedIndex].text}`);
+      });
+
+      // Layout Switcher (12 vs 14)
+      layoutBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const count = parseInt(btn.getAttribute('data-layout'), 10);
+          state.layoutCount = count;
+          layoutBtns.forEach((b) => {
+            const active = parseInt(b.getAttribute('data-layout'), 10) === count;
+            b.className = active
+              ? 'layout-btn px-2.5 py-1 rounded-md font-bold bg-slate-900 text-white transition cursor-pointer'
+              : 'layout-btn px-2.5 py-1 rounded-md font-semibold text-slate-700 hover:text-slate-900 transition cursor-pointer';
+          });
+          renderSheet();
+        });
+      });
+
+      // Collapsible Signature Studio Drawer
+      btnToggleStudio.addEventListener('click', () => {
+        const isHidden = signatureStudioDrawer.classList.toggle('hidden');
+        btnToggleStudio.setAttribute('aria-expanded', String(!isHidden));
+        studioChevron.classList.toggle('rotate-180', !isHidden);
+        if (!isHidden && getActiveSig().mode === 'draw') {
+          requestAnimationFrame(resizeDrawCanvas);
+        }
+      });
+
+      // Studio Target Tabs (Faculty vs Security Guard)
+      studioTargetTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeStudioTarget = btn.getAttribute('data-studio-target');
+          syncStudioControlsFromActive();
+        });
+      });
+
+      // Quick Checkboxes in Toolbar (Toggle Faculty or Guard Sign ON/OFF)
+      quickToggleFaculty.addEventListener('change', () => {
+        const cfg = state.signatures.faculty;
+        if (quickToggleFaculty.checked) {
+          cfg.mode = cfg.lastNonBlankMode || 'original';
+        } else {
+          if (cfg.mode !== 'blank') cfg.lastNonBlankMode = cfg.mode;
+          cfg.mode = 'blank';
+        }
+        syncStudioControlsFromActive();
+        renderSheet();
+      });
+
+      quickToggleGuard.addEventListener('change', () => {
+        const cfg = state.signatures.guard;
+        if (quickToggleGuard.checked) {
+          cfg.mode = cfg.lastNonBlankMode || 'original';
+        } else {
+          if (cfg.mode !== 'blank') cfg.lastNonBlankMode = cfg.mode;
+          cfg.mode = 'blank';
+        }
+        syncStudioControlsFromActive();
+        renderSheet();
+      });
+
+      // Shuffle All Signs (Both Faculty & Guard)
+      function shuffleAllSigns() {
+        state.signatures.faculty.randomEnabled = true;
+        state.signatures.guard.randomEnabled = true;
+        generateRandomOffsetsFor('faculty');
+        generateRandomOffsetsFor('guard');
+        syncStudioControlsFromActive();
+        updateSignatureTransformsOnly();
+        showToast('Shuffled all Faculty & Security Guard sign positions!', 'indigo');
+      }
+      btnTopShuffle.addEventListener('click', shuffleAllSigns);
+      btnShuffleBothStudio.addEventListener('click', shuffleAllSigns);
+
+      // Shuffle Active Sign Only
+      btnShuffleActiveOnly.addEventListener('click', () => {
+        const target = state.activeStudioTarget;
+        state.signatures[target].randomEnabled = true;
+        generateRandomOffsetsFor(target);
+        syncStudioControlsFromActive();
+        updateSignatureTransformsOnly(target);
+        const name = target === 'faculty' ? 'Faculty ("Manish")' : 'Security Guard';
+        showToast(`Shuffled all ${name} signs!`, 'indigo');
+      });
+
+      // Direct Click on Any Pass's Faculty or Security Guard Sign
+      passGrid.addEventListener('click', (e) => {
+        const zone = e.target.closest('.sig-zone');
+        if (!zone) return;
+        const target = zone.getAttribute('data-sig-target');
+        const idx = parseInt(zone.getAttribute('data-sig-pass'), 10);
+        if (!target || Number.isNaN(idx)) return;
+
+        const cfg = state.signatures[target];
+        cfg.randomEnabled = true;
+        const prevRy = cfg.offsets[idx] ? cfg.offsets[idx].ry : 0;
+        cfg.offsets[idx] = createSingleRandomOffset(prevRy);
+
+        if (state.activeStudioTarget === target) syncStudioControlsFromActive();
+        updateSignatureTransformsOnly(target);
+
+        const label = target === 'faculty' ? 'Faculty' : 'Security Guard';
+        showToast(`Pass ${idx + 1} — ${label} sign reshuffled!`, 'indigo');
+      });
+
+      // Pass Numbering & Year Controls
+      numberingSelect.addEventListener('change', () => {
+        state.numberingMode = numberingSelect.value;
+        startNumInput.classList.toggle('hidden', state.numberingMode !== 'sequential');
+        btnNewRandomNums.classList.toggle('hidden', state.numberingMode !== 'random');
+        if (state.numberingMode === 'random' && !state.randomNumbers.length) {
+          generateRandomPassNumbers();
+        }
+        renderSheet();
+      });
+
+      startNumInput.addEventListener('input', () => {
+        state.startNumber = Math.max(1, parseInt(startNumInput.value, 10) || 1);
+        renderSheet();
+      });
+
+      btnNewRandomNums.addEventListener('click', () => {
+        generateRandomPassNumbers();
+        renderSheet();
+        showToast('Generated fresh random pass numbers!');
+      });
+
+      yearInput.addEventListener('input', () => {
+        state.year = yearInput.value;
+        renderSheet();
+      });
+
+      // Studio Mode Buttons (Original / Draw / Upload / Blank)
+      sigModeTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-sig-mode');
+          const cfg = getActiveSig();
+          cfg.mode = mode;
+          if (mode !== 'blank') cfg.lastNonBlankMode = mode;
+          syncStudioControlsFromActive();
+          renderSheet();
+        });
+      });
+
+      // Studio Size / Tilt / X / Y Sliders
+      sliderBaseSize.addEventListener('input', (e) => {
+        const cfg = getActiveSig();
+        cfg.baseSize = parseInt(e.target.value, 10);
+        valBaseSize.textContent = `${cfg.baseSize}%`;
+        updateSignatureTransformsOnly(state.activeStudioTarget);
+      });
+
+      sliderBaseTilt.addEventListener('input', (e) => {
+        const cfg = getActiveSig();
+        cfg.baseTilt = parseInt(e.target.value, 10);
+        valBaseTilt.innerHTML = `${cfg.baseTilt}&deg;`;
+        updateSignatureTransformsOnly(state.activeStudioTarget);
+      });
+
+      sliderBaseX.addEventListener('input', (e) => {
+        const cfg = getActiveSig();
+        cfg.baseX = parseFloat(e.target.value);
+        valBaseX.textContent = `${cfg.baseX.toFixed(1)} mm`;
+        updateSignatureTransformsOnly(state.activeStudioTarget);
+      });
+
+      sliderBaseY.addEventListener('input', (e) => {
+        const cfg = getActiveSig();
+        cfg.baseY = parseFloat(e.target.value);
+        valBaseY.textContent = `${cfg.baseY.toFixed(1)} mm`;
+        updateSignatureTransformsOnly(state.activeStudioTarget);
+      });
+
+      // Ink Color Controls
+      function setActiveInkColor(hex) {
+        const cfg = getActiveSig();
+        cfg.inkColor = hex;
+        syncStudioControlsFromActive();
+        if (cfg.mode === 'original') renderSheet();
+      }
+      inkSwatches.forEach((sw) => sw.addEventListener('click', () => setActiveInkColor(sw.getAttribute('data-ink'))));
+      inkColorPicker.addEventListener('input', (e) => setActiveInkColor(e.target.value));
+
+      // Reset Active Signature Settings
+      btnResetSignBase.addEventListener('click', () => {
+        const target = state.activeStudioTarget;
+        const cfg = getActiveSig();
+        cfg.baseSize = 100;
+        cfg.baseTilt = target === 'faculty' ? -8 : -6;
+        cfg.baseX = 0;
+        cfg.baseY = target === 'faculty' ? 0 : -0.2;
+        cfg.inkColor = '#1e3a8a';
+        syncStudioControlsFromActive();
+        renderSheet();
+        showToast(`Reset ${target === 'faculty' ? 'Faculty' : 'Security Guard'} sign defaults`);
+      });
+
+      // Studio Randomization Controls
+      toggleRandomStudio.addEventListener('change', () => {
+        const cfg = getActiveSig();
+        cfg.randomEnabled = toggleRandomStudio.checked;
+        syncStudioControlsFromActive();
+        updateSignatureTransformsOnly(state.activeStudioTarget);
+      });
+
+      sliderVerticalSpread.addEventListener('input', (e) => {
+        const cfg = getActiveSig();
+        cfg.verticalSpreadMm = parseFloat(e.target.value);
+        valVerticalSpread.innerHTML = `&plusmn;${cfg.verticalSpreadMm.toFixed(1)} mm`;
+        updateSignatureTransformsOnly(state.activeStudioTarget);
+      });
+
+      sliderHorizTilt.addEventListener('input', (e) => {
+        const cfg = getActiveSig();
+        cfg.horizTiltPct = parseInt(e.target.value, 10);
+        updateHorizTiltSummary();
+        updateSignatureTransformsOnly(state.activeStudioTarget);
+      });
+
+      // Draw & Upload Handlers
+      drawWidthSlider.addEventListener('input', (e) => {
+        const cfg = getActiveSig();
+        cfg.drawPenWidth = parseFloat(e.target.value);
+        drawWidthVal.textContent = cfg.drawPenWidth.toFixed(1);
+      });
+
+      btnUndoDraw.addEventListener('click', () => {
+        const cfg = getActiveSig();
+        if (!cfg.drawStrokes.length) return;
+        cfg.drawStrokes.pop();
+        redrawCanvasStrokes();
+        exportCroppedDrawing();
+      });
+
+      btnClearDraw.addEventListener('click', () => {
+        const cfg = getActiveSig();
+        cfg.drawStrokes = [];
+        cfg.drawnDataUrl = null;
+        redrawCanvasStrokes();
+        renderSheet();
+      });
+
+      uploadSignInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const cfg = getActiveSig();
+          cfg.uploadedDataUrl = ev.target.result;
+          renderSheet();
+          showToast('Signature photo uploaded with white-background removal!', 'success');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      sliderUploadContrast.addEventListener('input', (e) => {
+        const cfg = getActiveSig();
+        cfg.uploadContrast = parseInt(e.target.value, 10);
+        valUploadContrast.textContent = `${cfg.uploadContrast}%`;
+        renderSheet();
+      });
+
+      sliderUploadBrightness.addEventListener('input', (e) => {
+        const cfg = getActiveSig();
+        cfg.uploadBrightness = parseInt(e.target.value, 10);
+        valUploadBrightness.textContent = `${cfg.uploadBrightness}%`;
+        renderSheet();
+      });
+
+      // Zoom & Print
+      zoomSlider.addEventListener('input', (e) => applyPreviewZoom(e.target.value));
+      window.addEventListener('resize', () => {
+        if (!signatureStudioDrawer.classList.contains('hidden') && getActiveSig().mode === 'draw') {
+          resizeDrawCanvas();
+        }
+      });
+      btnPrint.addEventListener('click', () => window.print());
+
+      // =======================================================================
+      // 10. INITIALIZE APPLICATION
+      // =======================================================================
+      generateRandomPassNumbers();
+      generateRandomOffsetsFor('faculty');
+      generateRandomOffsetsFor('guard');
+      syncStudioControlsFromActive();
+      renderSheet();
+      autoFitPreview();
+    })();
+  </script>
+</body>
+</html>
